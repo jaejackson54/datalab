@@ -34,30 +34,44 @@ public class CerealRunner2 {
      */
     public CerealRunner2() {
         cereals = new ArrayList<>(); 
-        File f = new File("cerealSubset.csv");
-         
-        Scanner s = new Scanner(f); 
-
+       
+        // error handling on our file-reading
+        try{
+            File f = new File("cerealSubset.csv");
+            Scanner s;   
+            s = new Scanner(f); 
+            // loop as long as there is another line to read
+            while(!s.hasNextLine()){
+                String line = s.nextLine(); 
+                if(line.isBlank()) continue; 
+                // split each row into our cereals collection as a smart object
+                String[] row = line.split(",");
+                cereals.add(new Cereal(row[0], Integer.parseInt(row[1]), Integer.parseInt(row[2]),
+                    Integer.parseInt(row[3]), Double.parseDouble(row[4]))); 
+            }
+            // clean up so our file reader can't be hacked
+            s.close(); 
+        } catch (FileNotFoundException e){
+            System.out.println("No file found");
+        }
 
     }
 
     /**
      * Getter method for the cereals ArrayList
      */
-    public ArrayList<Cereal> getCereals() {
-        return null;  // Fix this
-    }
+    public ArrayList<Cereal> getCereals() {return cereals; }
 
     /**
      * Main method - creates runner and prints number of records
      */
     public static void main(String[] args) {
         // Create a CerealRunner2 object
-
+        CerealRunner2 app = new CerealRunner2(); 
 
         // Print the number of records created
         // Should output: "76 records created."
-
+        System.out.println(app.getCereals().size() + " records created."); 
 
     }
 }
