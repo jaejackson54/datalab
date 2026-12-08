@@ -48,7 +48,6 @@ public class Cereal {
 
 
 
-
     // Write your toString() method here
     // Should return a String with all the cereal data
     // Example: "100% Bran - Calories: 70, Fiber: 10g, Carbs: 5g, Serving: 0.33 cups"

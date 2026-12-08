@@ -14,8 +14,7 @@ import java.io.FileNotFoundException;
 public class CerealRunner2 {
     // Declare your instance variable here
     // You need an ArrayList to store Cereal objects
-
-
+    private ArrayList<Cereal> cereals; 
 
     /**
      * Constructor - reads the CSV file and populates the cereals ArrayList
@@ -34,8 +33,10 @@ public class CerealRunner2 {
      * 7. Handle FileNotFoundException with try-catch
      */
     public CerealRunner2() {
-
-
+        cereals = new ArrayList<>(); 
+        File f = new File("cerealSubset.csv");
+         
+        Scanner s = new Scanner(f); 
 
 
     }
