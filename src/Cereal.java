@@ -16,20 +16,19 @@ public class Cereal {
     private int calories; 
     private int fiber; 
     private int carbohydrates; 
-    private float cups; 
+    private double cups; 
 
 
     // Write your constructor here
     // It should take 5 parameters in this order:
     // String name, int calories, int fiber, int carbohydrates, double cups
-    public Cereal(String name, int calories, int fiber, int carbohydrates, double cups)
-    this.name = name;
-    this.calories = calories; 
-    this.fiber = fiber; 
-    this.carbohydrates = carbohydrates; 
-    this.cups = cups; 
-
-
+    public Cereal(String name, int calories, int fiber, int carbohydrates, double cups){
+        this.name = name;
+        this.calories = calories; 
+        this.fiber = fiber; 
+        this.carbohydrates = carbohydrates; 
+        this.cups = cups; 
+    }
 
 
     // Write your 5 getter methods here
@@ -53,7 +52,7 @@ public class Cereal {
     // Example: "100% Bran - Calories: 70, Fiber: 10g, Carbs: 5g, Serving: 0.33 cups"
     public String toString(){
         return this.name + "- Calories: " + calories + ", Fiber: " + fiber + "g, Carbs: " + 
-                "g, Serving: " + cups " cups"; 
+                "g, Serving: " + cups + " cups"; 
     }
 
 

@@ -41,7 +41,7 @@ public class CerealRunner2 {
             Scanner s;   
             s = new Scanner(f); 
             // loop as long as there is another line to read
-            while(!s.hasNextLine()){
+            while(s.hasNextLine()){
                 String line = s.nextLine(); 
                 if(line.isBlank()) continue; 
                 // split each row into our cereals collection as a smart object
